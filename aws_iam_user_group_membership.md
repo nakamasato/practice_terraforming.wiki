@@ -1,4 +1,6 @@
-# import as one-to-many
+# terraform 0.11 aws 2.11
+
+## import as one-to-many
 
 ```import.tf
 provider "aws" {
@@ -71,9 +73,9 @@ terraform import aws_iam_user_group_membership.naka-group-membership naka/develo
 }
 ```
 
-# import as one-to-one
+## import as one-to-one
 
-```
+
 ```import.tf
 provider "aws" {
   region                  = "ap-northeast-1"
@@ -161,4 +163,82 @@ terraform import aws_iam_user_group_membership.naka-mcs-membership naka/mcs
 }
 ```
 
+# 0.12.18 with 2.41
+
+```
+provider "aws" {
+  region                  = "ap-northeast-1"
+  shared_credentials_file = "~/.aws/credentials"
+  profile                 = "default"
+  version                 = "2.41.0"
+}
+
+terraform {
+  required_version = "0.12.18"
+}
+
+resource "aws_iam_user_group_membership" "naka-developer-membership" {
+  user = "naka"
+  groups = [
+    "developer",
+  ]
+}
+
+resource "aws_iam_user_group_membership" "naka-mcs-membership" {
+  user = "naka"
+  groups = [
+    "mcs",
+  ]
+}
+```
+
+```
+{
+  "version": 4,
+  "terraform_version": "0.12.18",
+  "serial": 2,
+  "lineage": "xxx",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_iam_user_group_membership",
+      "name": "naka-developer-membership",
+      "provider": "provider.aws",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "groups": [
+              "developer"
+            ],
+            "id": "terraform-20200104165852040700000001",
+            "user": "naka"
+          },
+          "private": "xxxxx"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_user_group_membership",
+      "name": "naka-mcs-membership",
+      "provider": "provider.aws",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "groups": [
+              "mcs"
+            ],
+            "id": "terraform-20200104165839590000000001",
+            "user": "naka"
+          },
+          "private": "xxxx"
+        }
+      ]
+    }
+  ]
+}
+```
 
