@@ -163,7 +163,7 @@ terraform import aws_iam_user_group_membership.naka-mcs-membership naka/mcs
 }
 ```
 
-# 0.12.18 with 2.41
+# terraform 0.12.18 aws 2.41
 
 ```
 provider "aws" {
